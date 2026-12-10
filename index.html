@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kage</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12112a;--panel:#1d1b3d;--line:#2f2c5c;--ink:#f1eefc;--mute:#a9a4cf;--red:#ff5a4e;--gold:#ffc94a;--vio:#9d7bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.px{font-family:"Press Start 2P",monospace;letter-spacing:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scene{position:relative;height:clamp(300px,52vh,420px);overflow:hidden;background:linear-gradient(#0c0b22 0%,#22205a 60%,#3a2f6e 100%);border-bottom:4px solid #0a0918}
+.moon{position:absolute;right:12%;top:14%;width:72px;height:72px;border-radius:50%;background:#fff3c4;box-shadow:0 0 40px 10px #ffe58a55}
+.stars i{position:absolute;width:3px;height:3px;background:#fff;opacity:.7;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.15}}
+.roof{position:absolute;left:0;right:0;bottom:0;height:34%}
+#ninja{position:absolute;left:50%;bottom:24%;width:min(46vw,190px);transform:translateX(-50%);image-rendering:pixelated;animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-4px)}}
+.petal{position:absolute;top:-10px;width:8px;height:6px;background:#ff9fb6;border-radius:0 6px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-120px,440px) rotate(320deg)}}
+.lvl{position:absolute;left:16px;top:16px;background:#0a0918cc;border:3px solid var(--gold);padding:10px 12px;border-radius:4px}
+.lvl small{display:block;font-size:9px;color:var(--gold);margin-bottom:6px}
+.lvl b{font-size:28px}
+.sync{position:absolute;right:16px;bottom:12px;font-size:12px;color:var(--mute);background:#0a0918aa;padding:4px 8px;border-radius:4px}
+.hero{padding:22px 0 8px}
+.hero h1{font-size:clamp(22px,6vw,32px);margin:0 0 8px;line-height:1.1}
+.title{color:var(--gold);font-weight:700;font-size:18px}
+.xpbar{margin-top:14px;height:22px;background:#0a0918;border:3px solid var(--line);border-radius:4px;overflow:hidden}
+.xpbar span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--vio) 0 12px,#b79bff 12px 14px);transition:width 1.2s}
+.xpinfo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:14px;color:var(--mute)}
+.bubble{margin:18px 0 0;background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:14px 16px;position:relative}
+.bubble::before{content:"";position:absolute;left:28px;top:-11px;border:8px solid transparent;border-bottom-color:var(--line);border-top:0}
+.gain{margin-top:8px;font-size:14px;color:var(--gold)}
+h2{font-size:12px;margin:30px 0 12px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.stat{background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:12px 14px}
+.stat .row{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.stat .row em{font-style:normal;color:var(--mute);white-space:nowrap;font-weight:400}
+.meter{height:10px;background:#0a0918;border-radius:2px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;transition:width 1.2s}
+.stat p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{border:3px solid var(--line);border-radius:6px;padding:12px;text-align:center;background:var(--panel)}
+.badge b{display:block;font-size:30px;line-height:1.2}
+.badge span{font-size:13px}
+.badge.off{opacity:.35;filter:grayscale(1)}
+.badge.on{border-color:var(--gold);box-shadow:0 0 0 2px #ffc94a33}
+.next{margin-top:26px;background:var(--panel);border:3px dashed var(--line);border-radius:6px;padding:14px 16px;color:var(--mute)}
+.next b{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+</style>
+</head>
+<body>
+<section class="scene" aria-label="Kage sur les toits">
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <svg class="roof" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 L60 18 L340 18 L400 40 L400 120 L0 120Z" fill="#0f0d24"/>
+    <path d="M-10 44 Q200 6 410 44 L410 54 Q200 20 -10 54Z" fill="#7a2230"/>
+    <rect x="0" y="54" width="400" height="6" fill="#1b1838"/>
+  </svg>
+  <svg id="ninja" viewBox="0 0 20 22" shape-rendering="crispEdges" role="img" aria-label="Kage le ninja"></svg>
+  <div class="lvl px"><small>NIVEAU</small><b id="lvl">–</b></div>
+  <div class="sync" id="sync">Chargement…</div>
+</section>
+<main class="wrap">
+<section class="hero">
+  <h1 class="px">KAGE</h1>
+  <div class="title" id="title">–</div>
+  <div class="xpbar" aria-hidden="true"><span id="bar"></span></div>
+  <div class="xpinfo"><span id="xpnow">–</span><span id="xptot">–</span></div>
+  <p class="bubble" id="phrase">…</p>
+  <div class="gain" id="gain"></div>
+</section>
+<h2 class="px">STATS</h2>
+<div class="stats" id="stats"></div>
+<h2 class="px">BADGES</h2>
+<div class="badges" id="badges"></div>
+<div class="next" id="next"></div>
+<p class="note">Kage ne perd jamais d'XP. Il se met à jour chaque soir à 22h avec tout ce que tu as fait dans ton 2ᵉ cerveau.</p>
+</main>
+<script>
+{
+const SNAP = {d:5370,v:0,o:258,f:144,badges:["🎯 100 tâches","🏆 500 tâches","💸 50 dépenses notées"],phrase:"Prêt pour une nouvelle journée, Kevin ? 🥷",gain:"",serie:0,maj:"2026-12-10"};
+const TITLES=[[75,"🐉 Légende"],[50,"🌑 Maître de l'ombre"],[35,"🏯 Kage du clan"],[20,"🗡️ Jōnin"],[10,"🥷 Chūnin"],[5,"🎌 Genin"],[1,"🌱 Apprenti (Deshi)"]];
+const ALLB=[["🎯","100 tâches"],["🏆","500 tâches"],["🔥","7 jours parfaits"],["🌙","30 soirs de suite"],["💰","Mois maîtrisé"],["🧹","Fée du logis"],["🚀","Projet terminé"],["💸","50 dépenses notées"]];
+const STATS=[["d","⚔️ Discipline","#ff5a4e","Tâches cochées dans l'agenda"],["v","❤️ Vitalité","#ff7eb6","Tes 7 habitudes, jours parfaits"],["o","🪙 Or","#ffc94a","Dépenses notées, budget tenu"],["f","🏯 Foyer & Quêtes","#5ad1a4","Ménage, étapes, objectifs"]];
+const $=id=>document.getElementById(id);
+const lvlOf=xp=>Math.floor(Math.sqrt(xp/15))+1;
+const titleOf=n=>TITLES.find(t=>n>=t[0])[1];
+const st=$("stars");for(let i=0;i<40;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.top=Math.random()*55+"%";s.style.animationDelay=Math.random()*3+"s";st.appendChild(s)}
+const sc=document.querySelector(".scene");for(let i=0;i<9;i++){const p=document.createElement("i");p.className="petal";p.style.left=(20+Math.random()*90)+"%";p.style.animationDuration=(6+Math.random()*6)+"s";p.style.animationDelay=(-Math.random()*10)+"s";sc.appendChild(p)}
+const MAP=[
+"......kkkkkk........",
+".....kkkkkkkk.......",
+"....kkkkkkkkkk......",
+"....hhhhhhhhhhhh....",
+"....kssssssssk.hh...",
+"....kseessees.k..h..",
+"....kmmmmmmmmk......",
+".....mmmmmmmm.......",
+"...rrrrrrrrrrrr.....",
+"..kkkkvkkkkvkkkk....",
+".skkkkvkkkkvkkkks...",
+".skkkkvkkkkvkkkks...",
+"..kkkbbbbbbbbkkk....",
+"...kkkkkkkkkkkk.....",
+"...kkkkk..kkkkk.....",
+"...kkkkk..kkkkk.....",
+"...kkkk....kkkk.....",
+"..dddd......dddd....",
+];
+function sprite(n){
+  const t=n>=75?6:n>=50?5:n>=35?4:n>=20?3:n>=10?2:n>=5?1:0;
+  const P={k:t>=2?"#2b2f4a":"#4b4a63",s:"#f2c9a0",e:"#14132b",m:t>=3?"#1a1a2e":"#f2c9a0",h:t>=6?"#ffc94a":t>=1?"#c9ccd6":"#4b4a63",r:t>=6?"#ffc94a":t>=2?"#e5484d":"#4b4a63",v:t>=2?"#3d5a4a":"#4b4a63",b:t>=6?"#ffc94a":"#7a2230",d:"#14132b"};
+  let out="";
+  if(t>=4)out+=`<path d="M4 9 L16 9 L18 20 L2 20Z" fill="#5b3fa8"/>`;
+  if(t>=3)out+=`<rect x="15" y="3" width="1" height="1" fill="#b9bcc9"/><rect x="16" y="4" width="1" height="1" fill="#b9bcc9"/><rect x="17" y="5" width="1" height="1" fill="#b9bcc9"/><rect x="14" y="2" width="1" height="1" fill="#7a2230"/>`;
+  MAP.forEach((row,y)=>[...row].forEach((c,x)=>{if(P[c])out+=`<rect x="${x}" y="${y+2}" width="1" height="1" fill="${P[c]}"/>`}));
+  if(t===1||t===2)out+=`<rect x="0" y="12" width="1" height="2" fill="#c9ccd6"/>`;
+  if(t>=4)out+=`<rect x="2" y="1" width="14" height="1" fill="#2b2f4a"/><rect x="5" y="0" width="8" height="1" fill="#5b3fa8"/>`;
+  const svg=$("ninja");svg.innerHTML=out;
+  svg.style.filter=t>=6?"drop-shadow(0 0 10px #ffc94a)":t>=5?"drop-shadow(0 0 10px #9d7bff)":"drop-shadow(0 6px 0 #0a091880)";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(D,live){
+  const xp=D.d+D.v+D.o+D.f, n=lvlOf(xp), base=15*(n-1)**2, nxt=15*n*n;
+  $("lvl").textContent=n; $("title").textContent=titleOf(n);
+  $("bar").style.width=Math.round((xp-base)/(nxt-base)*100)+"%";
+  $("xpnow").textContent=`${xp-base} / ${nxt-base} XP vers le niveau ${n+1}`;
+  $("xptot").textContent=`${xp.toLocaleString("fr-FR")} XP au total`;
+  $("phrase").textContent=D.phrase||"Prêt pour une nouvelle journée, Kevin ?";
+  $("gain").textContent=D.gain?("📈 "+D.gain+(D.serie>1?` · 🔥 série de ${D.serie} jours`:"")):"";
+  const max=Math.max(...STATS.map(s=>D[s[0]]),1);
+  $("stats").innerHTML=STATS.map(([k,l,c,h])=>`<div class="stat"><div class="row"><span>${l}</span><em>${D[k].toLocaleString("fr-FR")} XP</em></div><div class="meter"><i style="width:${Math.max(2,D[k]/max*100)}%;background:${c}"></i></div><p>${h}</p></div>`).join("");
+  $("badges").innerHTML=ALLB.map(([e,l])=>{const on=(D.badges||[]).some(b=>String(b).includes(l));return `<div class="badge ${on?"on":"off"}"><b>${e}</b><span>${esc(l)}</span></div>`}).join("");
+  const up=TITLES.slice().reverse().find(t=>t[0]>n);
+  $("next").innerHTML=up?`Prochain titre : <b>${esc(up[1])}</b> au niveau ${up[0]} · encore ${(15*(up[0]-1)**2-xp).toLocaleString("fr-FR")} XP`:"Tu as atteint le titre ultime. Respect, Légende.";
+  $("sync").textContent=(live?"● Mis à jour le ":"Données du ")+new Date(D.maj+"T12:00").toLocaleDateString("fr-FR");
+  sprite(n);
+}
+render(SNAP,false);
+(async()=>{
+  try{
+    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)return; const j=await r.json();
+    render({d:+j.discipline||0,v:+j.vitalite||0,o:+j.or||0,f:+j.foyer||0,badges:j.badges||[],phrase:j.phrase,gain:j.dernier_gain,serie:+j.serie||0,maj:j.mis_a_jour||SNAP.maj},true);
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
