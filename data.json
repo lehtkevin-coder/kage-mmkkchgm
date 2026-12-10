@@ -1,11 +1,16 @@
 {
   "discipline": 5370,
   "vitalite": 0,
-  "or": 258,
-  "foyer": 144,
-  "badges": ["🎯 100 tâches", "🏆 500 tâches", "💸 50 dépenses notées"],
-  "phrase": "537 tâches accomplies… Tu étais déjà un vrai ninja sans le savoir. On continue ensemble ce soir ? 🥷",
-  "dernier_gain": "Éveil de Kage : tout ton historique compté",
+  "or": 291,
+  "foyer": 1544,
+  "badges": [
+    "🎯 100 tâches",
+    "🏆 500 tâches",
+    "💸 50 dépenses notées",
+    "🚀 Projet terminé"
+  ],
+  "phrase": "Niveau 22 ! 90 étapes de projets et 3 projets bouclés… Plus que 55 XP pour le niveau 23. 🥷",
+  "dernier_gain": "Éveil complet : 90 étapes de projets, 3 projets terminés, 1 objectif atteint (+1 400 XP)",
   "serie": 0,
   "mis_a_jour": "2026-12-10"
 }
